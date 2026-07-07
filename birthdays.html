@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Birthdays</title>
+<style>
+body{margin:0;background:transparent;font-family:Inter,Arial,sans-serif}
+.card{max-width:560px;margin:auto;padding:22px;border-radius:24px;
+background:rgba(255,255,255,.14);backdrop-filter:blur(18px);
+border:1px solid rgba(255,255,255,.25);box-shadow:0 10px 35px rgba(0,0,0,.18);color:#fff}
+h2{margin:0 0 16px;font-size:28px} .banner{padding:14px;border-radius:16px;background:rgba(255,255,255,.08);margin-bottom:14px}
+.next{padding:16px;border-radius:18px;background:linear-gradient(135deg,rgba(255,200,0,.22),rgba(255,255,255,.08));margin-bottom:16px}
+ul{list-style:none;padding:0;margin:0} li{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.date{opacity:.85}
+.small{opacity:.85;font-size:14px}
+</style></head><body>
+<div class="card">
+<h2>🎂 Resident Birthdays</h2>
+<div id="today" class="banner"></div>
+<div id="next" class="next"></div>
+<div class="small" style="margin-bottom:8px">Upcoming</div>
+<ul id="list"></ul>
+</div>
+<script>
+const months={January:0,February:1,March:2,April:3,May:4,June:5,July:6,August:7,September:8,October:9,November:10,December:11};
+const items=[{month:"February",day:5,name:"Melissa Perez"},
+{month:"February",day:10,name:"Melinda Dacri-Kim"},
+{month:"February",day:20,name:"Berk Taskin"},
+{month:"March",day:13,name:"Abel"},
+{month:"March",day:19,name:"Dr. Costales"},
+{month:"March",day:20,name:"Dr. Shanbhogue"},
+{month:"April",day:18,name:"Dr. Kondamudi"},
+{month:"April",day:25,name:"Emmanuel Kwasi Mensah"},
+{month:"April",day:25,name:"Abiola Olusanya"},
+{month:"May",day:1,name:"Sherry"},
+{month:"May",day:8,name:"Abdel"},
+{month:"May",day:10,name:"Bihari"},
+{month:"May",day:29,name:"Natanael"},
+{month:"June",day:5,name:"Danna"},
+{month:"June",day:26,name:"Ahmed Yasser Shaban (1999)"},
+{month:"July",day:23,name:"Shradha"},
+{month:"July",day:27,name:"Ahmed Attia (1994)"},
+{month:"July",day:31,name:"Paulina Muñoz Ledo"},
+{month:"August",day:5,name:"Maria"},
+{month:"August",day:9,name:"Rameen Nadeem"},
+{month:"September",day:19,name:"Ayesha"},
+{month:"September",day:26,name:"Maddi"},
+{month:"September",day:26,name:"Pavani"},
+{month:"October",day:7,name:"Jahnavi"},
+{month:"October",day:24,name:"Yareen Trabelsi"},
+{month:"November",day:6,name:"Carolina Villacreses"},
+{month:"November",day:20,name:"Iram Fatima"},
+{month:"November",day:29,name:"Khulood"},
+{month:"December",day:6,name:"Sushmitha"},
+{month:"December",day:15,name:"Saniah"},
+{month:"December",day:17,name:"Euijeong"}];
+const now=new Date();
+const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+function nd(b){let d=new Date(today.getFullYear(),months[b.month],b.day);if(d<today)d.setFullYear(d.getFullYear()+1);return d;}
+items.sort((a,b)=>nd(a)-nd(b));
+const todays=items.filter(x=>months[x.month]==today.getMonth()&&x.day==today.getDate());
+document.getElementById("today").innerHTML=todays.length?`<b>🎉 Happy Birthday!</b><br>${todays.map(x=>x.name).join("<br>")}`:"No birthdays today";
+let n=items[0],days=Math.round((nd(n)-today)/86400000);
+document.getElementById("next").innerHTML=`<b>⭐ Next Birthday</b><br><div style="font-size:22px;margin-top:6px">${n.name}</div><div>${n.month} ${n.day}</div><div class='small'>${days==0?"Today!":days+" day"+(days>1?"s":"")+" away"}</div>`;
+document.getElementById("list").innerHTML=items.slice(0,5).map(x=>`<li><span>${x.name}</span><span class='date'>${x.month} ${x.day}</span></li>`).join("");
+</script></body></html>
