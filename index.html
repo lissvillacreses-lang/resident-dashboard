@@ -1,15 +1,13 @@
-<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Resident Birthdays</title>
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
-body{margin:0;font-family:Arial;background:linear-gradient(180deg,#102040,#8b5cf6,#f7b2c8);padding:20px}
-.card{max-width:700px;margin:auto;background:rgba(255,255,255,.16);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.3);border-radius:24px;color:white;padding:24px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
-h2{margin-top:0} .next{background:rgba(255,215,0,.15);padding:16px;border-radius:16px;margin:16px 0}
-table{width:100%;border-collapse:collapse}td{padding:8px;border-bottom:1px solid rgba(255,255,255,.15)}small{color:#eee}
-</style></head><body><div class="card"><h2>🎂 Resident Birthdays</h2><div id="today"></div><div class="next" id="next"></div><table><tbody id="list"></tbody></table></div>
+body{margin:0;padding:20px;background:#FFF4DC;font-family:Arial,sans-serif}
+.card{max-width:700px;margin:auto;background:#fff;border-radius:24px;padding:24px;box-shadow:0 8px 24px rgba(0,0,0,.08);border:1px solid #f1e4bb;color:#1f3556}
+h2{margin:0 0 16px} .next{background:#fff8df;border:1px solid #f3df96;padding:16px;border-radius:16px;margin:16px 0}
+table{width:100%;border-collapse:collapse}td{padding:8px;border-bottom:1px solid #eee}small{color:#666}
+</style></head><body><div class="card"><h2>🎂 Resident Birthdays</h2><div id=today></div><div id=next class=next></div><table><tbody id=list></tbody></table>
 <script>
 const months={January:0,February:1,March:2,April:3,May:4,June:5,July:6,August:7,September:8,October:9,November:10,December:11};
-const data=[
-{month:"February",day:5,name:"Melissa Perez"},
+const data=[{month:"February",day:5,name:"Melissa Perez"},
 {month:"February",day:10,name:"Melinda Dacri-Kim"},
 {month:"February",day:20,name:"Berk Taskin"},
 {month:"March",day:13,name:"Abel"},
@@ -39,17 +37,13 @@ const data=[
 {month:"November",day:29,name:"Khulood"},
 {month:"December",day:6,name:"Sushmitha"},
 {month:"December",day:15,name:"Saniah"},
-{month:"December",day:17,name:"Euijeong"}
-];
-const now=new Date();
-function nextDate(b){let d=new Date(now.getFullYear(),months[b.month],b.day);if(d<new Date(now.getFullYear(),now.getMonth(),now.getDate()))d.setFullYear(d.getFullYear()+1);return d;}
-data.sort((a,b)=>nextDate(a)-nextDate(b));
-const ms=86400000;
-const next=data[0];
-const nd=nextDate(next);
-const days=Math.round((nd-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/ms);
-document.getElementById('next').innerHTML=`<b>⭐ Next Birthday</b><br><br><b>${next.name}</b><br>${next.month} ${next.day}<br>${days===0?"🎉 Today!":days+" day(s) away"}`;
-const todays=data.filter(b=>months[b.month]===now.getMonth()&&b.day===now.getDate());
-document.getElementById('today').innerHTML=todays.length?`<h3>🎉 Happy Birthday!</h3><b>${todays.map(x=>x.name).join(", ")}</b>`:`<small>No birthdays today.</small>`;
-document.getElementById('list').innerHTML=data.map(b=>`<tr><td>${b.month} ${b.day}</td><td>${b.name}</td></tr>`).join("");
+{month:"December",day:17,name:"Euijeong"}];
+const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+function nd(b){let d=new Date(today.getFullYear(),months[b.month],b.day);if(d<today)d.setFullYear(d.getFullYear()+1);return d;}
+data.sort((a,b)=>nd(a)-nd(b));
+let t=data.filter(b=>months[b.month]==today.getMonth()&&b.day==today.getDate());
+todayEl=document.getElementById('today');todayEl.innerHTML=t.length?'<b>🎉 Happy Birthday!</b><br>'+t.map(x=>x.name).join('<br>'):'<small>No birthdays today.</small>';
+let n=data[0],days=Math.round((nd(n)-today)/86400000);
+next.innerHTML=`<b>⭐ Next Birthday</b><br><br><b>${n.name}</b><br>${n.month} ${n.day}<br>${days?days+' day(s) away':'🎉 Today!'}`;
+list.innerHTML=data.map(b=>`<tr><td>${b.month} ${b.day}</td><td>${b.name}</td></tr>`).join('');
 </script></body></html>
